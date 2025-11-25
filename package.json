@@ -1,0 +1,12 @@
+{
+  "name": "killa-local-server",
+  "version": "1.0.0",
+  "description": "Servidor local de prueba para checkout (simulado)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

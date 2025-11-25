@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KILLA - Personalizados</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="index.html">INICIO</a></li>
+        <li><a href="sobrenostros.html">SOBRE NOSOTROS</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="contacto.html">CONTACTO</a></li>
+      </ul>
+      <div class="cart-button">
+        <a href="#">CARRITO (<span id="cart-count">0</span>)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="content-page">
+      <h2>Personalizados</h2>
+
+      <div class="carousel" data-autoplay="true" data-interval="5000">
+        <div class="carousel-track">
+          <div class="carousel-slide"><img src="personalizado-1.jpg" alt="Personalizado 1"></div>
+          <div class="carousel-slide"><img src="personalizado-2.jpg" alt="Personalizado 2"></div>
+          <div class="carousel-slide"><img src="personalizado-3.jpg" alt="Personalizado 3"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn carousel-prev">◀</button>
+          <button class="carousel-btn carousel-next">▶</button>
+        </div>
+        <div class="carousel-dots"></div>
+      </div>
+
+      <div class="product-showcase">
+        <div class="product-card">
+          <img src="personalizado-1.jpg" alt="Personalizado 1" class="product-image">
+          <button class="add-to-cart" data-id="personal1" data-name="Personalizado 1" data-price="39.00" data-image="personalizado-1.jpg">Añadir al Carrito</button>
+        </div>
+        <div class="product-card">
+          <img src="personalizado-4.jpg" alt="Personalizado 2" class="product-image">
+          <button class="add-to-cart" data-id="personal2" data-name="Personalizado 2" data-price="44.00" data-image="personalizado-4.jpg">Añadir al Carrito</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="carousel.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

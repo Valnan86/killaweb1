@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KILLA - Diseño de Accesorios</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logo-killa.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+     <header>
+     <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">INICIO</a></li> <li><a href="sobrenostros.html">SOBRE NOSOTROS</a></li> 
+            <li><a href="blog.html">BLOG</a></li>
+            <li><a href="contacto.html">CONTACTO</a></li>
+        </ul>
+        <div class="cart-button">
+            <a href="#">CARRITO (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+</header>
+
+    <main>
+        <section class="hero">
+            <div class="logo-container">
+                <!-- Aquí puedes insertar tu logo de KILLA -->
+                <img src="logo-killa.png" alt="Killa Logo" class="killa-logo">
+            </div>
+            <aside class="categories">
+                <a class="category-btn" href="collares.html">COLLARES</a>
+                <a class="category-btn" href="manillas.html">MANILLAS</a>
+                <a class="category-btn" href="aretes.html">ARETES</a>
+                <a class="category-btn" href="personalizados.html">PERSONALIZADOS</a>
+                <a class="category-btn" href="accesorios.html">ACCESORIOS</a>
+            </aside>
+        </section>
+
+        <section class="category-preview">
+            <div class="category-grid">
+                <a class="category-card" href="collares.html">
+                    <img src="collar1.jpg" alt="Collares">
+                    <div class="card-body">COLLARES</div>
+                </a>
+                <a class="category-card" href="manillas.html">
+                    <img src="pulsera1.jpg" alt="Manillas">
+                    <div class="card-body">MANILLAS</div>
+                </a>
+                <a class="category-card" href="aretes.html">
+                    <img src="arete1.jpg" alt="Aretes">
+                    <div class="card-body">ARETES</div>
+                </a>
+                <a class="category-card" href="personalizados.html">
+                    <img src="personalizado-1.jpg" alt="Personalizados">
+                    <div class="card-body">PERSONALIZADOS</div>
+                </a>
+                <a class="category-card" href="accesorios.html">
+                    <img src="accesorio-1.jpg" alt="Accesorios">
+                    <div class="card-body">ACCESORIOS</div>
+                </a>
+            </div>
+        </section>
+
+        <section class="product-showcase">
+            <div class="product-card">
+                <!-- Producto: pulsera 1 -->
+                <img src="pulsera1.jpg" alt="Pulsera 1" class="product-image">
+                <button class="add-to-cart" data-id="pulsera1" data-name="Pulsera 1" data-price="19.90" data-image="pulsera1.jpg">Añadir al Carrito</button>
+            </div>
+            <div class="product-card">
+                <!-- Producto: collar 1 -->
+                <img src="collar1.jpg" alt="Collar 1" class="product-image">
+                <button class="add-to-cart" data-id="collar1" data-name="Collar 1" data-price="29.00" data-image="collar1.jpg">Añadir al Carrito</button>
+            </div>
+            <div class="product-card placeholder">
+                <!-- Producto: arete 1 -->
+                <img src="arete1.jpg" alt="Arete 1" class="product-image">
+                <button class="add-to-cart" data-id="arete1" data-name="Arete 1" data-price="12.50" data-image="arete1.jpg">Añadir al Carrito</button>
+            </div>
+            <div class="product-card">
+                <!-- Producto: pulsera 2 -->
+                <img src="pulsera-2.jpg" alt="Pulsera 2" class="product-image">
+                <button class="add-to-cart" data-id="pulsera2" data-name="Pulsera 2" data-price="22.00" data-image="pulsera-2.jpg">Añadir al Carrito</button>
+            </div>
+            <div class="product-card">
+                <!-- Producto: pulsera 3 -->
+                <img src="pulsera-3.jpg" alt="Pulsera 3" class="product-image">
+                <button class="add-to-cart" data-id="pulsera3" data-name="Pulsera 3" data-price="24.50" data-image="pulsera-3.jpg">Añadir al Carrito</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Carrito Modal -->
+    <div id="cart-modal" class="cart-modal hidden" aria-hidden="true">
+        <div class="cart-overlay"></div>
+        <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <header class="cart-header">
+                <h2 id="cart-title">Tu Carrito</h2>
+                <button id="cart-close" class="cart-close" aria-label="Cerrar carrito">✕</button>
+            </header>
+            <div class="cart-body">
+                <ul id="cart-items" class="cart-items"></ul>
+            </div>
+            <footer class="cart-footer">
+                <div class="cart-summary">Total: <span id="cart-total">0.00</span> €</div>
+                <div class="cart-actions">
+                    <button id="clear-cart" class="category-btn">Vaciar Carrito</button>
+                    <button id="checkout" class="category-btn">Pagar</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

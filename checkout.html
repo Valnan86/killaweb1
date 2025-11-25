@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KILLA - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="sobrenostros.html">SOBRE NOSOTROS</a></li>
+                <li><a href="blog.html">BLOG</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+            </ul>
+            <div class="cart-button">
+                <a href="#">CARRITO (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="content-page">
+            <h2>Finalizar Compra</h2>
+            <div id="checkout-container">
+                <div id="order-summary">
+                    <h3>Resumen del pedido</h3>
+                    <ul id="summary-items"></ul>
+                    <div class="cart-summary">Total: <span id="summary-total">0.00</span> €</div>
+                </div>
+
+                <div id="customer-form">
+                    <h3>Datos de envío</h3>
+                    <form id="checkout-form">
+                        <label for="name">Nombre completo</label>
+                        <input id="name" name="name" required>
+
+                        <label for="email">Correo</label>
+                        <input id="email" name="email" type="email" required>
+
+                        <label for="address">Dirección</label>
+                        <input id="address" name="address" required>
+
+                        <label for="notes">Notas (opcional)</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+
+                        <button id="confirm-order" class="category-btn" type="submit">Confirmar y Pagar</button>
+                    </form>
+                    <div id="checkout-message" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<script>
+// Cargar el carrito desde localStorage y mostrar resumen
+(function(){
+    const cartCountEl = document.getElementById('cart-count');
+    const summaryItems = document.getElementById('summary-items');
+    const summaryTotal = document.getElementById('summary-total');
+    const checkoutForm = document.getElementById('checkout-form');
+    const message = document.getElementById('checkout-message');
+
+    let checkout = { items: {}, total: 0 };
+    const raw = localStorage.getItem('killa_checkout');
+    if (raw) {
+        try { checkout = JSON.parse(raw); } catch(e) { checkout = { items: {}, total: 0 }; }
+    }
+
+    // render items
+    function formatPrice(n) { return parseFloat(n).toFixed(2); }
+    const items = Object.values(checkout.items || {});
+    let total = parseFloat(checkout.total || 0);
+    if (items.length === 0) {
+        summaryItems.innerHTML = '<li>No hay productos en el pedido.</li>';
+    } else {
+        summaryItems.innerHTML = '';
+        items.forEach(it => {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${it.name}</strong> — ${it.qty} x ${formatPrice(it.price)} €`;
+            summaryItems.appendChild(li);
+        });
+    }
+    summaryTotal.textContent = formatPrice(total);
+
+    // actualizar contador en header
+    const count = items.reduce((s,i)=> s + (i.qty||0), 0);
+    cartCountEl.textContent = count;
+
+    // manejar envío del formulario
+    checkoutForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        if (items.length === 0) { alert('No hay artículos en el carrito.'); return; }
+        const payload = {
+            customer: {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                notes: document.getElementById('notes').value
+            },
+            items: items,
+            total: total,
+            createdAt: new Date().toISOString()
+        };
+
+        message.textContent = 'Enviando pedido...';
+
+        // Si la página se abrió con file:// (sin servidor), simulamos el envío para pruebas locales
+        if (window.location.protocol === 'file:') {
+            console.warn('checkout: ejecutando modo offline (simulado) porque la página fue abierta desde file://');
+            message.textContent = 'Modo offline: simulando envío del pedido...';
+            setTimeout(() => {
+                message.textContent = 'Compra simulada con éxito. ¡Gracias!';
+                localStorage.removeItem('killa_cart');
+                localStorage.removeItem('killa_checkout');
+                cartCountEl.textContent = '0';
+                setTimeout(()=> window.location.href = 'index.html', 1500);
+            }, 800);
+            return;
+        }
+
+        fetch('/api/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }).then(r => r.json())
+        .then(j => {
+            if (j && j.success) {
+                message.textContent = 'Compra realizada con éxito. ¡Gracias!';
+                // limpiar carrito y killa_checkout
+                localStorage.removeItem('killa_cart');
+                localStorage.removeItem('killa_checkout');
+                // actualizar contador
+                cartCountEl.textContent = '0';
+                // redirigir a index después de 2s
+                setTimeout(()=> window.location.href = 'index.html', 2000);
+            } else {
+                message.textContent = 'Error al procesar el pedido. Intenta más tarde.';
+            }
+        }).catch(err => {
+            console.error(err);
+            message.textContent = 'Error de conexión al enviar el pedido.';
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
